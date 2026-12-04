@@ -2,7 +2,7 @@
 
 Docker container for Wyoming and Whisper on Intel GPUs. It is built on the Intel/oneapi-basekit container.
 
-Forked from https://github.com/sjtrny/wyoming-whisper-intel. The only difference is to add the 'initial prompt' which helps the model be more accurate.
+Forked from https://github.com/sjtrny/wyoming-whisper-intel. The main difference is to add the 'initial prompt' which helps the model be more accurate. Also updated the Whisper.cpp version.
 
 ## Instructions
 
