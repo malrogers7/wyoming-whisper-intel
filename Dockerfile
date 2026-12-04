@@ -14,10 +14,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # --- build whisper.cpp (Intel oneAPI SYCL) ---
 WORKDIR /whisper.cpp
 RUN git clone https://github.com/ggml-org/whisper.cpp.git . \
- && git reset --hard v1.9.4 \
+ && git reset --hard v1.9.6 \
  && cmake -B build \
       -DGGML_SYCL=ON \
       -DGGML_SYCL_F16=ON \
+      -DGGML_NATIVE=OFF \
+      -DGGML_AVX2=ON \
+      -DGGML_FMA=ON \
+      -DGGML_F16C=ON \
+      -DGGML_BMI2=ON \
       -DCMAKE_C_COMPILER=icx \
       -DCMAKE_CXX_COMPILER=icpx \
  && cmake --build build -j2 --config Release
