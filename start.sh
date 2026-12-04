@@ -39,9 +39,17 @@ export LD_LIBRARY_PATH="/opt/intel/oneapi/compiler/latest/lib:/opt/intel/oneapi/
   --suppress-nst &
 WHISPER_PID=$!
 
-# 2) immediately start the Wyoming bridge in the foreground
+# 2) start the Wyoming bridge too
 cd /wyoming-whisper-api-client
 source .venv/bin/activate
-exec ./script/run \
+./script/run \
   --uri "${WYOMING_URI}" \
-  --api "http://${WHISPER_HTTP_HOST}:${WHISPER_HTTP_PORT}/inference"
+  --api "http://${WHISPER_HTTP_HOST}:${WHISPER_HTTP_PORT}/inference" &
+BRIDGE_PID=$!
+
+trap 'kill "${WHISPER_PID}" "${BRIDGE_PID}" 2>/dev/null' TERM INT
+
+# 3) if either process exits, stop the container so the failure is visible
+wait -n || true
+echo "[start] whisper-server or the Wyoming bridge exited; stopping container" >&2
+exit 1
